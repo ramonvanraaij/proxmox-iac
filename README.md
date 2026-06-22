@@ -41,6 +41,12 @@ Before you begin, ensure you have the following on your control machine:
 1.  **Terraform:** [Install Terraform](https://learn.hashicorp.com/tutorials/terraform/install-cli)
 2.  **Ansible:** [Install Ansible](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html)
 
+    The playbook uses modules from the `ansible.posix` and `community.mysql` collections. On Debian/Ubuntu, `apt install ansible` ships the full community bundle and includes both. If you installed `ansible-core` instead, or your distro's `ansible` package is the slim variant, install the collections explicitly from the repo root:
+
+    ```bash
+    ansible-galaxy collection install -r lemp/requirements.yml
+    ```
+
 ### Preparing Proxmox for Automation
 
 To enable secure automation, you must configure a dedicated Terraform user and a `ci` user for SSH bootstrapping. For a full architectural explanation, see the [detailed setup guide](https://ramon.vanraaij.eu/the-reproducible-fortress-proxmox-as-code-with-terraform-ansible/#h-step-2-preparing-proxmox-for-automation).
