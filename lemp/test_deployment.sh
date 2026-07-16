@@ -101,13 +101,16 @@ echo "${YLW}== External HTTP checks (curl --resolve) ==${RST}"
 for s in "${SITES[@]}"; do
   code=$(curl -sS -m 10 -o /dev/null -w '%{http_code}' \
            --resolve "${s}:80:${CONTAINER_IP}" "http://${s}/" 2>/dev/null || echo 000)
-  if printf '%s' "$code" | grep -qE '^(200|301|302)$'; then
+  if grep -qE '^(200|301|302)$' <<< "$code"; then
     printf '  %s[PASS]%s %s -> HTTP %s\n' "$GRN" "$RST" "$s" "$code"; PASS=$((PASS+1))
   else
     printf '  %s[FAIL]%s %s -> HTTP %s\n' "$RED" "$RST" "$s" "$code"; FAIL=$((FAIL+1))
   fi
-  if curl -sSL -m 12 --resolve "${s}:80:${CONTAINER_IP}" "http://${s}/" 2>/dev/null \
-       | grep -qiE 'wordpress|wp-content|setup configuration file|wp-admin/(install|setup-config)'; then
+  # Captured into a variable (rather than piped straight into grep) so grep
+  # matching early and closing its stdin can't SIGPIPE curl mid-transfer -
+  # under `set -o pipefail` that would fail this check even on a real match.
+  body=$(curl -sSL -m 12 --resolve "${s}:80:${CONTAINER_IP}" "http://${s}/" 2>/dev/null)
+  if grep -qiE 'wordpress|wp-content|setup configuration file|wp-admin/(install|setup-config)' <<< "$body"; then
     printf '  %s[PASS]%s %s serves WordPress\n' "$GRN" "$RST" "$s"; PASS=$((PASS+1))
   else
     printf '  %s[FAIL]%s %s does not look like WordPress\n' "$RED" "$RST" "$s"; FAIL=$((FAIL+1))
