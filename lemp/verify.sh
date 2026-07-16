@@ -4,6 +4,7 @@
 # Post-deployment validation for the Reproducible Fortress LEMP stack
 #
 # Copyright (c) 2025-2026 Ramon van Raaij
+# SPDX-License-Identifier: BSD-3-Clause
 # License: BSD 3-Clause
 # Author: Ramon van Raaij | Bluesky: @ramonvanraaij.nl | GitHub: https://github.com/ramonvanraaij | Website: https://ramon.vanraaij.eu
 #

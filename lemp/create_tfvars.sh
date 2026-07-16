@@ -4,6 +4,7 @@
 # Interactive Terraform .tfvars File Creator
 #
 # Copyright (c) 2025 Rámon van Raaij
+# SPDX-License-Identifier: BSD-3-Clause
 # License: BSD 3-Clause
 # Author: Rámon van Raaij | Bluesky: @ramonvanraaij.nl | GitHub: https://github.com/ramonvanraaij | Website: https://ramon.vanraaij.eu
 #

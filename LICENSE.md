@@ -1,3 +1,21 @@
+# License
+
+This repository is BSD 3-Clause licensed (full text below), with one note on
+upstream content:
+
+- The OpenRC service scripts under **`lemp/files/etc/init.d/`** are modified
+  versions of Alpine Linux's stock service scripts from
+  [aports](https://gitlab.alpinelinux.org/alpine/aports), which are published
+  without a formal per-file license. Those portions remain under their original
+  authors' terms and are redistributed here in good faith; the BSD 3-Clause
+  grant applies to the modifications and to all original content in this
+  repository. If you are an upstream author and object to this redistribution,
+  please open an issue and the maintainer will resolve it with you.
+
+Everything else in this repository is under the BSD 3-Clause License below.
+
+---
+
 BSD 3-Clause License
 
 Copyright (c) 2025-2026, Rámon van Raaij
