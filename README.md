@@ -83,10 +83,10 @@ To enable secure automation, you must configure a dedicated Terraform user and a
     *Example commands to find and download the template:*
     ```bash
     sudo pveam available | grep alpine
-    sudo pveam download local alpine-3.23-default_20260116_amd64.tar.xz
+    sudo pveam download local alpine-3.24-default_20260714_amd64.tar.xz
     ```
 
-    *The deployment kickstarts from the Alpine 3.23 template (the newest LXC image currently published) and upgrades the base to the **Alpine 3.24 stable** repositories during provisioning. Switch the template, and the `alpine_branch` variable at the top of the playbook, to a newer release once its LXC image becomes available. Only `crowdsec` and `apk-autoupdate`, which are not carried in any stable Alpine release, are pinned from the `edge/testing` repository.*
+    *The deployment boots directly from the Alpine 3.24 template and pins its apk repositories to the **Alpine 3.24 stable** branch during provisioning. Switch the template, and the `alpine_branch` variable at the top of the playbook, to a newer release once its LXC image becomes available. Only `crowdsec` and `apk-autoupdate`, which are not carried in any stable Alpine release, are pinned from the `edge/testing` repository.*
 
 ## ⚙ Configuration
 

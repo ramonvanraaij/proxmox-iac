@@ -4,16 +4,15 @@
   become: yes
 
   vars:
-    # Alpine stable branch the stack runs on. We kickstart from the 3.23 LXC
-    # template (no 3.24 template exists yet) and upgrade the base onto these
-    # repos. Bump this when a newer stable Alpine release is available.
+    # Alpine stable branch the stack runs on. The template already boots on
+    # this release; we still pin the apk repositories to it explicitly so a
+    # future template swap onto a newer stable release is a one-line bump.
     alpine_branch: "v3.24"
 
-    # Pin the interpreter to the stable /usr/bin/python3 symlink. The raw
-    # bootstrap installs python3 (3.12 on the 3.23 template base), but the
-    # cross-release upgrade to {{ alpine_branch }} bumps Python to a newer minor
-    # (e.g. 3.14), which removes the version-specific path Ansible would
-    # otherwise auto-discover and cache, breaking every later module-based task.
+    # Pin the interpreter to the stable /usr/bin/python3 symlink. An apk
+    # upgrade can bump Python to a newer minor version mid-play, which removes
+    # the version-specific path Ansible would otherwise auto-discover and
+    # cache, breaking every later module-based task.
     ansible_python_interpreter: /usr/bin/python3
 
     # --- System and User Configuration ---
@@ -69,7 +68,7 @@
     - name: Gather facts after python installation
       ansible.builtin.setup:
 
-    - name: Configure apk repositories for Alpine {{ alpine_branch }} stable
+    - name: Ensure apk repositories are pinned to Alpine {{ alpine_branch }} stable
       ansible.builtin.copy:
         dest: /etc/apk/repositories
         content: |
@@ -83,7 +82,7 @@
       apk:
         update_cache: yes
 
-    - name: Upgrade the template base onto Alpine {{ alpine_branch }} (cross-release upgrade)
+    - name: Upgrade all packages to the latest Alpine {{ alpine_branch }} stable versions
       ansible.builtin.command:
         cmd: apk upgrade --available
       register: apk_upgrade_result
