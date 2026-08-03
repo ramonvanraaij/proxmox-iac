@@ -169,7 +169,23 @@
         line: '@testing https://dl-cdn.alpinelinux.org/alpine/edge/testing'
         state: present
 
-    - name: Update apk cache after adding the testing tag
+    - name: Add Alpine edge/main and edge/community as tagged apk repos
+      # crowdsec@testing pulls in a newer abseil-cpp ABI
+      # (so:libabsl_log_internal_message.so.2605.0.0, etc.) than v3.24 stable
+      # ships. That abseil-cpp build lives in edge/main, and edge/community
+      # carries the matching re2 build linked against it - both are needed
+      # together or apk reports a version conflict between the two abseil
+      # generations. Tagged the same way as edge/testing so neither repo
+      # leaks into normal upgrades.
+      ansible.builtin.lineinfile:
+        path: /etc/apk/repositories
+        line: '@edge https://dl-cdn.alpinelinux.org/alpine/edge/{{ item }}'
+        state: present
+      loop:
+        - main
+        - community
+
+    - name: Update apk cache after adding the testing and edge tags
       apk:
         update_cache: yes
 
@@ -177,7 +193,7 @@
       apk:
         name:
           - crowdsec@testing
-          - re2
+          - re2@edge
           - cs-firewall-bouncer
           - git
           - nginx-mod-http-lua
