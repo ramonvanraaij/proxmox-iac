@@ -86,7 +86,7 @@ To enable secure automation, you must configure a dedicated Terraform user and a
     sudo pveam download local alpine-3.24-default_20260714_amd64.tar.xz
     ```
 
-    *The deployment boots directly from the Alpine 3.24 template and pins its apk repositories to the **Alpine 3.24 stable** branch during provisioning. Switch the template, and the `alpine_branch` variable at the top of the playbook, to a newer release once its LXC image becomes available. Only `crowdsec` and `apk-autoupdate`, which are not carried in any stable Alpine release, are pinned from the `edge/testing` repository.*
+    *The deployment boots directly from the Alpine 3.24 template and pins its apk repositories to the **Alpine 3.24 stable** branch during provisioning. Switch the template, and the `alpine_branch` variable at the top of the playbook, to a newer release once its LXC image becomes available. `crowdsec` and `apk-autoupdate`, which are not carried in any stable Alpine release, are pinned from the `edge/testing` repository; `re2` is pinned from `edge/community` and `edge/main` is enabled alongside it, since CrowdSec's edge build depends on a newer abseil-cpp ABI than the one shipped in Alpine 3.24 stable.*
 
 ## ⚙ Configuration
 
