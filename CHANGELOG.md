@@ -11,5 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Bump the `telmate/proxmox` Terraform provider from `3.0.2-rc07` to `3.0.2-rc10`. An existing `lemp/` working
   directory needs `terraform init -upgrade` once, because its lock file still pins the old version.
+- Move the default LXC template to the refreshed Alpine 3.24 image `alpine-3.24-default_20261105_amd64.tar.xz`.
+  Download it to Proxmox storage first, and update the `ostemplate` line of an existing `terraform.tfvars`, which
+  does not follow the default.
+
+### Fixed
+
+- The `ostemplate` default now carries the `vztmpl/` content path, so it is a valid Proxmox volume ID.
 
 [Unreleased]: https://github.com/ramonvanraaij/proxmox-iac/commits/main

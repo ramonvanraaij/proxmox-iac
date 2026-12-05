@@ -60,8 +60,8 @@ variable "target_node" {
 
 variable "ostemplate" {
   type        = string
-  description = "The name of the LXC template to use (e.g., 'local:vztmpl/alpine-3.24-default_20260714_amd64.tar.xz')."
-  default     = "local:alpine-3.24-default_20260714_amd64.tar.xz"
+  description = "The name of the LXC template to use (e.g., 'local:vztmpl/alpine-3.24-default_20261105_amd64.tar.xz')."
+  default     = "local:vztmpl/alpine-3.24-default_20261105_amd64.tar.xz"
 }
 
 variable "ssh_public_key_path" {
