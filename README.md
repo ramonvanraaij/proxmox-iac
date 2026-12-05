@@ -16,7 +16,7 @@ The goal of this project is to define an entire LEMP server environment as code.
 * **Virtualization:** Proxmox VE
 * **Infrastructure as Code:** Terraform
 * **Configuration Management:** Ansible
-* **Operating System:** Alpine Linux 3.24 (stable)
+* **Operating System:** Alpine Linux 3.25 (stable)
 * **Core Stack:** Nginx, MariaDB, PHP (8.3 & 8.4)
 * **Security:** CrowdSec (Intrusion Prevention), `nftables` Firewall, Hardened SSH
 * **Monitoring:** Monit
@@ -86,7 +86,7 @@ To enable secure automation, you must configure a dedicated Terraform user and a
     sudo pveam download local alpine-3.24-default_20261105_amd64.tar.xz
     ```
 
-    *The deployment boots directly from the Alpine 3.24 template and pins its apk repositories to the **Alpine 3.24 stable** branch during provisioning. Switch the template, and the `alpine_branch` variable at the top of the playbook, to a newer release once its LXC image becomes available. `crowdsec` and `apk-autoupdate`, which are not carried in any stable Alpine release, are pinned from the `edge/testing` repository; `re2` is pinned from `edge/community` and `edge/main` is enabled alongside it, since CrowdSec's edge build depends on a newer abseil-cpp ABI than the one shipped in Alpine 3.24 stable.*
+    *The deployment boots from the Alpine 3.24 template (the newest Alpine LXC image currently published) and upgrades the base to the **Alpine 3.25 stable** repositories during provisioning. To move to a newer release, bump the `alpine_branch` variable at the top of the playbook; switch the template as well once its LXC image becomes available. `crowdsec` and `apk-autoupdate`, which are not carried in any stable Alpine release, are pinned from the `edge/testing` repository; `re2` is pinned from `edge/community` and `edge/main` is enabled alongside it, since CrowdSec's edge build can depend on a newer abseil-cpp ABI than the one the stable branch ships.*
 
 ## ⚙ Configuration
 

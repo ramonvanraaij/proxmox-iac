@@ -4,10 +4,11 @@
   become: yes
 
   vars:
-    # Alpine stable branch the stack runs on. The template already boots on
-    # this release; we still pin the apk repositories to it explicitly so a
-    # future template swap onto a newer stable release is a one-line bump.
-    alpine_branch: "v3.24"
+    # Alpine stable branch the stack runs on. The apk repositories are pinned
+    # to it and the base is upgraded onto it, so a template from an older
+    # release is moved to this release during provisioning. Bump it for a
+    # newer stable release; the template can follow once its LXC image exists.
+    alpine_branch: "v3.25"
 
     # Pin the interpreter to the stable /usr/bin/python3 symlink. An apk
     # upgrade can bump Python to a newer minor version mid-play, which removes
@@ -170,13 +171,13 @@
         state: present
 
     - name: Add Alpine edge/main and edge/community as tagged apk repos
-      # crowdsec@testing pulls in a newer abseil-cpp ABI
-      # (so:libabsl_log_internal_message.so.2605.0.0, etc.) than v3.24 stable
-      # ships. That abseil-cpp build lives in edge/main, and edge/community
-      # carries the matching re2 build linked against it - both are needed
-      # together or apk reports a version conflict between the two abseil
-      # generations. Tagged the same way as edge/testing so neither repo
-      # leaks into normal upgrades.
+      # crowdsec@testing is linked against the abseil-cpp ABI in edge
+      # (so:libabsl_log_internal_message.so.<version>), which can be newer
+      # than the one the stable branch ships. That abseil-cpp build lives in
+      # edge/main, and edge/community carries the matching re2 build linked
+      # against it - both are needed together or apk reports a version
+      # conflict between the two abseil generations. Tagged the same way as
+      # edge/testing so neither repo leaks into normal upgrades.
       ansible.builtin.lineinfile:
         path: /etc/apk/repositories
         line: '@edge https://dl-cdn.alpinelinux.org/alpine/edge/{{ item }}'
@@ -213,7 +214,7 @@
       when: crowdsec_enabled | bool
 
     - name: Provide resty.string for the CrowdSec Nginx Lua bouncer
-      # lua-resty-string is no longer installable on Alpine 3.24 without pulling
+      # lua-resty-string is not installable on Alpine 3.24 and later without pulling
       # in openresty (its 0.15-r1 apk package depends on openresty-mod-http-lua,
       # which conflicts with stock nginx + nginx-mod-http-lua). resty.http's
       # to_hex needs resty.string, so we drop the vendored module next to the
