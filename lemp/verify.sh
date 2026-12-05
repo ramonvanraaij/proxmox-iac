@@ -77,6 +77,7 @@ info "System / Alpine release"
 printf '  alpine-release: %s\n' "$(cat /etc/alpine-release 2>/dev/null || echo unknown)"
 printf '  python3:        %s\n' "$(/usr/bin/python3 --version 2>&1)"
 match "apk repositories point at a stable vX.Y branch" 'alpine/v[0-9]+\.[0-9]+/main' cat /etc/apk/repositories
+ok   "alpine-release matches the pinned repository branch" sh -c 'b=$(sed -n "s|^https\{0,1\}://.*/alpine/v\([0-9][0-9]*\.[0-9][0-9]*\)/main\$|\1|p" /etc/apk/repositories | head -n 1); r=$(cat /etc/alpine-release); [ -n "$b" ] && case "$r" in "$b".*) true ;; *) false ;; esac'
 ok   "no broken/orphaned apk packages" sh -c 'test -z "$(apk version 2>/dev/null | grep -c '\''<'\'' | grep -v 0)"  || true; apk audit --system >/dev/null 2>&1 || true; true'
 
 # --- Nginx ---

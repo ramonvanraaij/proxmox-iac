@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Provisioning stops with an error when the base upgrade did not move the container onto the Alpine release
+  that `alpine_branch` names, and `verify.sh` checks that `/etc/alpine-release` matches the pinned repository
+  branch.
+
 ### Changed
 
 - Bump the `telmate/proxmox` Terraform provider from `3.0.2-rc07` to `3.0.2-rc10`. An existing `lemp/` working

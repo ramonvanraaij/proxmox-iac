@@ -89,6 +89,20 @@
       register: apk_upgrade_result
       changed_when: "'Upgrading' in apk_upgrade_result.stdout"
 
+    - name: Read the Alpine release after the upgrade
+      ansible.builtin.slurp:
+        src: /etc/alpine-release
+      register: alpine_release_file
+
+    - name: Fail unless the base now runs Alpine {{ alpine_branch }}
+      # The upgrade above moves an older template onto alpine_branch. Stop
+      # here if it did not, rather than build the stack on the wrong release.
+      ansible.builtin.assert:
+        that:
+          - (alpine_release_file.content | b64decode | trim).startswith(alpine_branch | regex_replace('^v', '') ~ '.')
+        fail_msg: "Alpine {{ alpine_release_file.content | b64decode | trim }} is running, expected {{ alpine_branch }}"
+        success_msg: "Alpine {{ alpine_release_file.content | b64decode | trim }} matches {{ alpine_branch }}"
+
     - name: Install all core packages
       apk:
         name:
